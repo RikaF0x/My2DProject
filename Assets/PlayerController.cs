@@ -1,4 +1,6 @@
+using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -11,6 +13,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius;
     [SerializeField] private LayerMask myLayerMask;
+    [SerializeField] private LayerMask enemyMask;
+    [SerializeField] private string enemyTag;
     
     private void Awake()
     {
@@ -45,5 +49,13 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawSphere(groundCheck.position, groundCheckRadius);
     }
-    
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        
+        if (collision.gameObject.CompareTag(enemyTag))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }       
+    }
 }

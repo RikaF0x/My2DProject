@@ -15,14 +15,27 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask myLayerMask;
     [SerializeField] private LayerMask enemyMask;
     [SerializeField] private string enemyTag;
+    [SerializeField] private Animator myAnimator;
+    private string currentAnim = "";
     
     private void Awake()
     {
         myBody = GetComponent<Rigidbody2D>();
+        myAnimator.Play("Idle");
     }
     void Update()
     {
         h = Input.GetAxis("Horizontal");
+        if (h != 0)
+        {
+
+            ChangeAnimation("Run");
+        }
+        else
+        {
+            
+            ChangeAnimation("Idle");
+        }
         if (h > 0)
         {
             reversed = false;
@@ -31,6 +44,7 @@ public class PlayerController : MonoBehaviour
         {
             reversed = true;
         }
+        gameObject.GetComponent<SpriteRenderer>().flipX = reversed;
         if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
         {
             myBody.AddForce(Vector2.up * Jump, ForceMode2D.Impulse);
@@ -40,7 +54,6 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         myBody.linearVelocityX = h * moveSpeed * Time.fixedDeltaTime;
-        
         _isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, myLayerMask);
     }
     
@@ -57,5 +70,13 @@ public class PlayerController : MonoBehaviour
         {
             SceneManager.LoadScene(2);
         }       
+    }
+    private void ChangeAnimation(string newstate)
+    {
+        if (currentAnim != newstate)
+        {
+            currentAnim = newstate;
+            myAnimator.Play(newstate);
+        }
     }
 }

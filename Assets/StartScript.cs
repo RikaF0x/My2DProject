@@ -15,6 +15,7 @@ public class StartScript : MonoBehaviour
 
     private void onclicked()
     {
+        Debug.Log("mmm");
         SceneManager.LoadScene(gameSceneIndex);
     }
 }
